@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visita Guanajuato, México — Patrimonio, Callejones y Cultura</title>
+
+  <!-- Única tipografía de Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* =====================================================
+       1. VARIABLES Y CONFIGURACIÓN BASE (Paleta de 3 colores)
+       ===================================================== */
+    :root {
+      --color-fondo: #FAF6F0;     /* Cantera clara */
+      --color-primario: #1D3557;  /* Azul colonial */
+      --color-acento: #C84B31;    /* Terracota de Guanajuato */
+      --radio: 14px;
+      --ancho-maximo: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 76px;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--color-fondo);
+      color: var(--color-primario);
+      line-height: 1.65;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    /* Contenedor centrado reutilizable */
+    .contenedor {
+      width: 92%;
+      max-width: var(--ancho-maximo);
+      margin: 0 auto;
+    }
+
+    .seccion {
+      padding: 4.5rem 0;
+    }
+
+    .seccion--contraste {
+      background-color: rgba(29, 53, 87, 0.05);
+    }
+
+    .encabezado-seccion {
+      margin-bottom: 2.25rem;
+    }
+
+    .etiqueta {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-acento);
+      margin-bottom: 0.45rem;
+    }
+
+    .titulo-seccion {
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--color-primario);
+    }
+
+    /* =====================================================
+       2. MENÚ FIJO DE NAVEGACIÓN
+       ===================================================== */
+    .barra-navegacion {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      background-color: rgba(250, 246, 240, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(29, 53, 87, 0.12);
+    }
+
+    .barra-navegacion__contenido {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 68px;
+      padding: 0.5rem 0;
+    }
+
+    .marca {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--color-primario);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .marca span {
+      color: var(--color-acento);
+    }
+
+    .menu {
+      display: flex;
+      flex-wrap: wrap;
+      list-style: none;
+      gap: 0.35rem;
+    }
+
+    .menu__enlace {
+      display: inline-block;
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--color-primario);
+      text-decoration: none;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .menu__enlace:hover,
+    .menu__enlace.activo {
+      background-color: var(--color-acento);
+      color: var(--color-fondo);
+    }
+
+    /* =====================================================
+       3. PORTADA (HERO)
+       ===================================================== */
+    .portada {
+      position: relative;
+      min-height: 88vh;
+      display: flex;
+      align-items: flex-end;
+      padding: 7rem 0 4rem;
+      margin-top: 68px;
+      overflow: hidden;
+      background-color: var(--color-primario);
+      color: var(--color-fondo);
+    }
+
+    .portada__imagen {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .portada__velo {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(29, 53, 87, 0.92) 0%,
+        rgba(29, 53, 87, 0.45) 55%,
+        rgba(29, 53, 87, 0.25) 100%
+      );
+    }
+
+    .portada__contenido {
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+    }
+
+    .portada__insignia {
+      display: inline-block;
+      background-color: var(--color-acento);
+      color: var(--color-fondo);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    .portada__titulo {
+      font-size: clamp(2.4rem, 5.5vw, 4rem);
+      font-weight: 800;
+      line-height: 1.08;
+      margin-bottom: 1rem;
+    }
+
+    .portada__frase {
+      font-size: clamp(1.05rem, 2vw, 1.3rem);
+      font-weight: 400;
+      margin-bottom: 1.75rem;
+      color: rgba(250, 246, 240, 0.92);
+    }
+
+    .boton-explorar {
+      display: inline-block;
+      background-color: var(--color-acento);
+      color: var(--color-fondo);
+      text-decoration: none;
+      font-weight: 700;
+      padding: 0.85rem 1.5rem;
+      border-radius: 999px;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .boton-explorar:hover {
+      transform: translateY(-2px);
+      opacity: 0.94;
+    }
+
+    /* =====================================================
+       4. SOBRE EL LUGAR
+       ===================================================== */
+    .sobre-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .sobre-texto p + p {
+      margin-top: 1rem;
+    }
+
+    .ficha-historia {
+      background-color: var(--color-primario);
+      color: var(--color-fondo);
+      padding: 2rem;
+      border-radius: var(--radio);
+      border-top: 5px solid var(--color-acento);
+    }
+
+    .ficha-historia h3 {
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+    }
+
+    .lista-hitos {
+      list-style: none;
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .lista-hitos li {
+      padding-left: 1rem;
+      border-left: 2px solid var(--color-acento);
+      font-size: 0.95rem;
+    }
+
+    .lista-hitos strong {
+      display: block;
+      font-weight: 700;
+    }
+
+    /* =====================================================
+       5. QUÉ VER Y HACER (Tarjetas)
+       ===================================================== */
+    .tarjetas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .tarjeta {
+      background-color: var(--color-fondo);
+      border: 1px solid rgba(29, 53, 87, 0.12);
+      border-radius: var(--radio);
+      overflow: hidden;
+      box-shadow: 0 8px 22px rgba(29, 53, 87, 0.06);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .tarjeta:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px rgba(29, 53, 87, 0.12);
+    }
+
+    .tarjeta__imagen {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .tarjeta__cuerpo {
+      padding: 1.25rem;
+    }
+
+    .tarjeta__titulo {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 0.45rem;
+      color: var(--color-primario);
+    }
+
+    .tarjeta__texto {
+      font-size: 0.94rem;
+      color: rgba(29, 53, 87, 0.85);
+    }
+
+    /* =====================================================
+       6. GALERÍA DE IMÁGENES Y LIGHTBOX
+       ===================================================== */
+    .galeria-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .galeria-item {
+      position: relative;
+      border: none;
+      padding: 0;
+      background: transparent;
+      border-radius: var(--radio);
+      overflow: hidden;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .galeria-item img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .galeria-item:hover img {
+      transform: scale(1.04);
+    }
+
+    .galeria-item__pie {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 0.75rem 1rem;
+      background: linear-gradient(to top, rgba(29, 53, 87, 0.9), transparent);
+      color: var(--color-fondo);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    /* Ventana emergente (Lightbox) */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      background-color: rgba(29, 53, 87, 0.92);
+    }
+
+    .lightbox.abierto {
+      display: flex;
+    }
+
+    .lightbox__marco {
+      position: relative;
+      max-width: 900px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .lightbox__imagen {
+      max-height: 78vh;
+      width: auto;
+      margin: 0 auto;
+      border-radius: var(--radio);
+      object-fit: contain;
+    }
+
+    .lightbox__texto {
+      margin-top: 0.9rem;
+      color: var(--color-fondo);
+      font-size: 0.98rem;
+      font-weight: 500;
+    }
+
+    .lightbox__cerrar {
+      position: fixed;
+      top: 1.25rem;
+      right: 1.25rem;
+      width: 44px;
+      height: 44px;
+      border: none;
+      border-radius: 50%;
+      background-color: var(--color-acento);
+      color: var(--color-fondo);
+      font-size: 1.5rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    /* =====================================================
+       7. DATOS PRÁCTICOS (Pestañas)
+       ===================================================== */
+    .pestanas-barra {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .pestana-boton {
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 0.7rem 1.15rem;
+      border: 1.5px solid rgba(29, 53, 87, 0.22);
+      border-radius: 999px;
+      background-color: var(--color-fondo);
+      color: var(--color-primario);
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .pestana-boton[aria-selected="true"] {
+      background-color: var(--color-primario);
+      color: var(--color-fondo);
+      border-color: var(--color-primario);
+    }
+
+    .pestana-panel {
+      display: none;
+      background-color: var(--color-fondo);
+      border: 1px solid rgba(29, 53, 87, 0.14);
+      border-left: 5px solid var(--color-acento);
+      border-radius: var(--radio);
+      padding: 1.75rem;
+    }
+
+    .pestana-panel.activo {
+      display: block;
+    }
+
+    .pestana-panel h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .pestana-panel ul {
+      margin-top: 0.75rem;
+      padding-left: 1.25rem;
+    }
+
+    .pestana-panel li + li {
+      margin-top: 0.4rem;
+    }
+
+    /* =====================================================
+       8. DATOS CURIOSOS
+       ===================================================== */
+    .curiosos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .dato-curioso {
+      background-color: var(--color-fondo);
+      border: 1px solid rgba(29, 53, 87, 0.12);
+      border-radius: var(--radio);
+      padding: 1.5rem;
+    }
+
+    .dato-curioso__numero {
+      display: inline-block;
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--color-acento);
+      margin-bottom: 0.4rem;
+    }
+
+    .dato-curioso h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .dato-curioso p {
+      font-size: 0.93rem;
+      color: rgba(29, 53, 87, 0.85);
+    }
+
+    /* =====================================================
+       9. MAPA Y PIE DE PÁGINA
+       ===================================================== */
+    .mapa-contenedor {
+      border-radius: var(--radio);
+      overflow: hidden;
+      border: 1px solid rgba(29, 53, 87, 0.15);
+      box-shadow: 0 8px 22px rgba(29, 53, 87, 0.08);
+    }
+
+    .mapa-iframe {
+      display: block;
+      width: 100%;
+      height: 400px;
+      border: 0;
+    }
+
+    .mapa-enlace {
+      display: inline-block;
+      margin-top: 0.85rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--color-acento);
+    }
+
+    .pie-pagina {
+      background-color: var(--color-primario);
+      color: var(--color-fondo);
+      padding: 3rem 0;
+    }
+
+    .pie-pagina h2 {
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .pie-pagina p {
+      font-size: 0.92rem;
+      color: rgba(250, 246, 240, 0.85);
+      margin-bottom: 1rem;
+    }
+
+    .creditos-lista {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.55rem 1.5rem;
+      font-size: 0.84rem;
+      color: rgba(250, 246, 240, 0.82);
+    }
+
+    /* =====================================================
+       10. ANIMACIÓN DE APARICIÓN AL DESPLAZARSE
+       ===================================================== */
+    .animar {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .animar.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =====================================================
+       11. DISEÑO RESPONSIVE (Celular y tableta)
+       ===================================================== */
+    @media (max-width: 820px) {
+      .barra-navegacion__contenido {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+        padding: 0.75rem 0;
+      }
+
+      .menu {
+        width: 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 0.25rem;
+      }
+
+      .menu__enlace {
+        white-space: nowrap;
+        font-size: 0.85rem;
+      }
+
+      .portada {
+        margin-top: 104px;
+        min-height: 75vh;
+      }
+
+      html {
+        scroll-padding-top: 112px;
+      }
+
+      .sobre-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. MENÚ FIJO -->
+  <header class="barra-navegacion">
+    <div class="contenedor barra-navegacion__contenido">
+      <a href="#inicio" class="marca">Guanajuato<span>.</span>mx</a>
+      <nav aria-label="Navegación principal">
+        <ul class="menu">
+          <li><a class="menu__enlace" href="#sobre-el-lugar">Historia</a></li>
+          <li><a class="menu__enlace" href="#que-ver">Qué ver</a></li>
+          <li><a class="menu__enlace" href="#galeria">Galería</a></li>
+          <li><a class="menu__enlace" href="#datos-practicos">Datos prácticos</a></li>
+          <li><a class="menu__enlace" href="#datos-curiosos">Curiosidades</a></li>
+          <li><a class="menu__enlace" href="#mapa">Mapa</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. PORTADA (HERO) -->
+    <section id="inicio" class="portada">
+      <img
+        class="portada__imagen"
+        src="https://upload.wikimedia.org/wikipedia/commons/4/47/Vista_de_Guanajuato_desde_el_mirador_del_P%C3%ADpila.jpg"
+        alt="Vista panorámica de las casas coloridas y cúpulas de Guanajuato desde el mirador del Pípila"
+      >
+      <div class="portada__velo" aria-hidden="true"></div>
+      <div class="contenedor portada__contenido">
+        <span class="portada__insignia">Patrimonio Mundial UNESCO · México</span>
+        <h1 class="portada__titulo">Guanajuato</h1>
+        <p class="portada__frase">
+          Una ciudad de callejones vivos, túneles históricos y memoria minera en el corazón del Bajío mexicano.
+        </p>
+        <a href="#sobre-el-lugar" class="boton-explorar">Descubre la ciudad</a>
+      </div>
+    </section>
+
+    <!-- 3. SOBRE EL LUGAR -->
+    <section id="sobre-el-lugar" class="seccion">
+      <div class="contenedor">
+        <div class="encabezado-seccion animar">
+          <span class="etiqueta">Sobre el lugar</span>
+          <h2 class="titulo-seccion">Historia entre cerros y plata</h2>
+        </div>
+
+        <div class="sobre-grid">
+          <div class="sobre-texto animar">
+            <p>
+              Asentada en una estrecha cañada a unos 2,000 metros sobre el nivel del mar, la capital del estado de Guanajuato
+              cautiva desde el primer vistazo por sus fachadas ocres, terracotas y azules que trepan por las laderas.
+              Su traza urbana no siguió una cuadrícula tradicional: se adaptó al relieve montañoso y dio origen a un
+              laberinto encantador de plazuelas, escalinatas y callejones peatonales.
+            </p>
+            <p>
+              Fundada en el siglo XVI tras el descubrimiento de ricas vetas de plata, llegó a ser uno de los centros mineros
+              más productivos del mundo durante el periodo virreinal. Esa bonanza dejó como herencia templos barrocos,
+              teatros neoclásicos y palacetes que hoy conviven con una intensa vida universitaria y cultural.
+            </p>
+            <p>
+              En 1988, la UNESCO declaró a la ciudad histórica de Guanajuato y sus minas adyacentes Patrimonio Cultural de
+              la Humanidad, reconociendo tanto su arquitectura como sus obras de ingeniería subterránea.
+            </p>
+          </div>
+
+          <aside class="ficha-historia animar" aria-label="Momentos clave de Guanajuato">
+            <h3>Momentos clave</h3>
+            <ul class="lista-hitos">
+              <li>
+                <strong>Siglo XVI – XVIII · Auge minero</strong>
+                Minas como La Valenciana convirtieron la región en referente mundial de la extracción de plata.
+              </li>
+              <li>
+                <strong>1810 · Cuna de la Independencia</strong>
+                En septiembre de 1810 se libró en la Alhóndiga de Granaditas una de las primeras batallas insurgentes.
+              </li>
+              <li>
+                <strong>1953 · Tradición cervantina</strong>
+                Enrique Ruelas inició los Entremeses Cervantinos en la Plazuela de San Roque, germen del festival actual.
+              </li>
+              <li>
+                <strong>1988 · Patrimonio UNESCO</strong>
+                Inscripción de la ciudad histórica y sus antiguas minas en la lista del Patrimonio Mundial.
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. QUÉ VER Y HACER -->
+    <section id="que-ver" class="seccion seccion--contraste">
+      <div class="contenedor">
+        <div class="encabezado-seccion animar">
+          <span class="etiqueta">Qué ver y hacer</span>
+          <h2 class="titulo-seccion">Imperdibles para recorrer a pie</h2>
+        </div>
+
+        <div class="tarjetas-grid">
+          <article class="tarjeta animar">
+            <img
+              class="tarjeta__imagen"
+              src="https://upload.wikimedia.org/wikipedia/commons/b/bb/Teatro_Ju%C3%A1rez%2C_Guanajuato%2C_M%C3%A9xico.jpg"
+              alt="Fachada iluminada del Teatro Juárez con sus columnas clásicas y escalinata"
+              loading="lazy"
+            >
+            <div class="tarjeta__cuerpo">
+              <h3 class="tarjeta__titulo">Teatro Juárez y Jardín de la Unión</h3>
+              <p class="tarjeta__texto">
+                Inaugurado en 1903, su pórtico de columnas dóricas y su interior ecléctico presiden el jardín más animado del centro.
+              </p>
+            </div>
+          </article>
+
+          <article class="tarjeta animar">
+            <img
+              class="tarjeta__imagen"
+              src="https://upload.wikimedia.org/wikipedia/commons/b/b1/Callej%C3%B3n_del_Beso%2C_Guanajuato_%2832380256143%29.jpg"
+              alt="Visitantes en el estrecho Callejón del Beso con balcones enfrentados"
+              loading="lazy"
+            >
+            <div class="tarjeta__cuerpo">
+              <h3 class="tarjeta__titulo">Callejón del Beso</h3>
+              <p class="tarjeta__texto">
+                El rincón más célebre de la ciudad: sus balcones están tan cerca que alimentaron una famosa leyenda romántica local.
+              </p>
+            </div>
+          </article>
+
+          <article class="tarjeta animar">
+            <img
+              class="tarjeta__imagen"
+              src="https://upload.wikimedia.org/wikipedia/commons/3/38/Alhondiga_de_Granaditas.jpg"
+              alt="Edificio neoclásico de cantera de la Alhóndiga de Granaditas"
+              loading="lazy"
+            >
+            <div class="tarjeta__cuerpo">
+              <h3 class="tarjeta__titulo">Alhóndiga de Granaditas</h3>
+              <p class="tarjeta__texto">
+                Antiguo almacén de granos de finales del siglo XVIII y símbolo de la Independencia; hoy alberga el Museo Regional.
+              </p>
+            </div>
+          </article>
+
+          <article class="tarjeta animar">
+            <img
+              class="tarjeta__imagen"
+              src="https://upload.wikimedia.org/wikipedia/commons/e/e4/Edificio_Central_de_la_Universidad_de_Guanajuato%2C_Gto.%2C_Mex.jpg"
+              alt="Escalinata monumental de cantera verde del Edificio Central de la Universidad de Guanajuato"
+              loading="lazy"
+            >
+            <div class="tarjeta__cuerpo">
+              <h3 class="tarjeta__titulo">Universidad de Guanajuato</h3>
+              <p class="tarjeta__texto">
+                Su imponente escalinata de 113 escalones en cantera verde es punto de encuentro estudiantil y postal obligada.
+              </p>
+            </div>
+          </article>
+
+          <article class="tarjeta animar">
+            <img
+              class="tarjeta__imagen"
+              src="https://upload.wikimedia.org/wikipedia/commons/8/8d/Guanajuato_tunnel.jpg"
+              alt="Túnel empedrado de la red de calles subterráneas de Guanajuato"
+              loading="lazy"
+            >
+            <div class="tarjeta__cuerpo">
+              <h3 class="tarjeta__titulo">Calles subterráneas y túneles</h3>
+              <p class="tarjeta__texto">
+                Caminar o transitar por los antiguos cauces de río convertidos en túneles abovedados es una experiencia única en México.
+              </p>
+            </div>
+          </article>
+
+          <article class="tarjeta animar">
+            <img
+              class="tarjeta__imagen"
+              src="https://upload.wikimedia.org/wikipedia/commons/0/0f/Templo_de_San_Cayetano_%28La_Valenciana%29%2C_Guanajuato._%284171468220%29.jpg"
+              alt="Fachada barroca en cantera rosa del Templo de San Cayetano en La Valenciana"
+              loading="lazy"
+            >
+            <div class="tarjeta__cuerpo">
+              <h3 class="tarjeta__titulo">La Valenciana y San Cayetano</h3>
+              <p class="tarjeta__texto">
+                En las afueras, descubre el pasado minero junto a una de las joyas del churrigueresco mexicano del siglo XVIII.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. GALERÍA DE IMÁGENES -->
+    <section id="galeria" class="seccion">
+      <div class="contenedor">
+        <div class="encabezado-seccion animar">
+          <span class="etiqueta">Galería</span>
+          <h2 class="titulo-seccion">Postales de la ciudad</h2>
+        </div>
+
+        <div class="galeria-grid">
+          <button
+            type="button"
+            class="galeria-item animar"
+            data-imagen="https://upload.wikimedia.org/wikipedia/commons/5/5e/Panoramica_Guanajuato.jpg"
+            data-titulo="Panorámica de Guanajuato encajada entre las montañas de la Sierra Central."
+          >
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Panoramica_Guanajuato.jpg"
+              alt="Panorámica de las casas y cerros que rodean la ciudad de Guanajuato"
+              loading="lazy"
+            >
+            <span class="galeria-item__pie">Panorámica de la cañada</span>
+          </button>
+
+          <button
+            type="button"
+            class="galeria-item animar"
+            data-imagen="https://upload.wikimedia.org/wikipedia/commons/d/d5/Bas%C3%ADlica_Colegiata_de_Nuestra_Se%C3%B1ora_de_Guanajuato.jpg"
+            data-titulo="Basílica Colegiata de Nuestra Señora de Guanajuato, con su característica fachada ocre y roja."
+          >
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/d/d5/Bas%C3%ADlica_Colegiata_de_Nuestra_Se%C3%B1ora_de_Guanajuato.jpg"
+              alt="Fachada amarilla y terracota de la Basílica Colegiata de Nuestra Señora de Guanajuato"
+              loading="lazy"
+            >
+            <span class="galeria-item__pie">Basílica Colegiata</span>
+          </button>
+
+          <button
+            type="button"
+            class="galeria-item animar"
+            data-imagen="https://upload.wikimedia.org/wikipedia/commons/9/98/Monumento_a_%22El_P%C3%ADpila%22.jpg"
+            data-titulo="Monumento a Juan José de los Reyes Martínez, conocido como El Pípila, en lo alto del mirador."
+          >
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/9/98/Monumento_a_%22El_P%C3%ADpila%22.jpg"
+              alt="Estatua en piedra de El Pípila sosteniendo una antorcha en el mirador de Guanajuato"
+              loading="lazy"
+            >
+            <span class="galeria-item__pie">Mirador de El Pípila</span>
+          </button>
+
+          <button
+            type="button"
+            class="galeria-item animar"
+            data-imagen="https://upload.wikimedia.org/wikipedia/commons/1/1b/Mina_La_Valenciana.jpg"
+            data-titulo="Antiguas estructuras de piedra de la histórica Mina La Valenciana."
+          >
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/1/1b/Mina_La_Valenciana.jpg"
+              alt="Construcción histórica de piedra de la Mina La Valenciana en Guanajuato"
+              loading="lazy"
+            >
+            <span class="galeria-item__pie">Mina La Valenciana</span>
+          </button>
+
+          <button
+            type="button"
+            class="galeria-item animar"
+            data-imagen="https://upload.wikimedia.org/wikipedia/commons/b/bb/Teatro_Ju%C3%A1rez%2C_Guanajuato%2C_M%C3%A9xico.jpg"
+            data-titulo="El Teatro Juárez al caer la tarde, epicentro de la vida artística guanajuatense."
+          >
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/b/bb/Teatro_Ju%C3%A1rez%2C_Guanajuato%2C_M%C3%A9xico.jpg"
+              alt="Teatro Juárez iluminado al anochecer en el centro de Guanajuato"
+              loading="lazy"
+            >
+            <span class="galeria-item__pie">Teatro Juárez de noche</span>
+          </button>
+
+          <button
+            type="button"
+            class="galeria-item animar"
+            data-imagen="https://upload.wikimedia.org/wikipedia/commons/e/e4/Edificio_Central_de_la_Universidad_de_Guanajuato%2C_Gto.%2C_Mex.jpg"
+            data-titulo="Edificio Central de la Universidad de Guanajuato, frente a la ciudad antigua."
+          >
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/e/e4/Edificio_Central_de_la_Universidad_de_Guanajuato%2C_Gto.%2C_Mex.jpg"
+              alt="Vista frontal de la Universidad de Guanajuato y sus escalinatas"
+              loading="lazy"
+            >
+            <span class="galeria-item__pie">Universidad de Guanajuato</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. DATOS PRÁCTICOS (Pestañas) -->
+    <section id="datos-practicos" class="seccion seccion--contraste">
+      <div class="contenedor">
+        <div class="encabezado-seccion animar">
+          <span class="etiqueta">Datos prácticos</span>
+          <h2 class="titulo-seccion">Planea tu recorrido</h2>
+        </div>
+
+        <div class="animar">
+          <div class="pestanas-barra" role="tablist" aria-label="Información práctica del viaje">
+            <button type="button" class="pestana-boton" role="tab" aria-selected="true" aria-controls="panel-llegar" id="tab-llegar">Cómo llegar</button>
+            <button type="button" class="pestana-boton" role="tab" aria-selected="false" aria-controls="panel-epoca" id="tab-epoca">Mejor época</button>
+            <button type="button" class="pestana-boton" role="tab" aria-selected="false" aria-controls="panel-clima" id="tab-clima">Clima</button>
+            <button type="button" class="pestana-boton" role="tab" aria-selected="false" aria-controls="panel-llevar" id="tab-llevar">Qué llevar</button>
+            <button type="button" class="pestana-boton" role="tab" aria-selected="false" aria-controls="panel-consejos" id="tab-consejos">Recomendaciones</button>
+          </div>
+
+          <div id="panel-llegar" class="pestana-panel activo" role="tabpanel" aria-labelledby="tab-llegar">
+            <h3>Cómo llegar a Guanajuato Capital</h3>
+            <p>
+              La ciudad está bien conectada con el centro y occidente del país por carretera y vía aérea.
+            </p>
+            <ul>
+              <li><strong>Por avión:</strong> el Aeropuerto Internacional del Bajío (BJX), en Silao, se encuentra a unos 30 minutos por carretera de cuota.</li>
+              <li><strong>Por carretera:</strong> desde Ciudad de México son cerca de 4.5 horas (autopista 57D vía Querétaro) y desde Guadalajara unas 3.5 horas.</li>
+              <li><strong>En autobús:</strong> la Central de Autobuses de Guanajuato recibe corridas frecuentes desde Ciudad de México, León, Querétaro y San Miguel de Allende.</li>
+            </ul>
+          </div>
+
+          <div id="panel-epoca" class="pestana-panel" role="tabpanel" aria-labelledby="tab-epoca">
+            <h3>Mejor época para visitar</h3>
+            <p>
+              Guanajuato se disfruta todo el año, aunque la experiencia cambia según el calendario cultural y las lluvias:
+            </p>
+            <ul>
+              <li><strong>Octubre a diciembre:</strong> clima seco y fresco. Octubre destaca por el Festival Internacional Cervantino y noviembre por las festividades de Día de Muertos.</li>
+              <li><strong>Marzo a mayo:</strong> días soleados, cielos despejados y jacarandas en flor, ideales para recorrer miradores y callejones.</li>
+              <li><strong>Junio a agosto:</strong> temporada de lluvias vespertinas; los cerros lucen verdes y hay menos aglomeraciones en los museos.</li>
+            </ul>
+          </div>
+
+          <div id="panel-clima" class="pestana-panel" role="tabpanel" aria-labelledby="tab-clima">
+            <h3>Clima</h3>
+            <p>
+              Por su altitud cercana a los 2,000 metros sobre el nivel del mar, Guanajuato tiene un clima templado semiseco de altiplano.
+            </p>
+            <ul>
+              <li><strong>Temperatura diurna habitual:</strong> entre 20 °C y 25 °C la mayor parte del año (en primavera puede acercarse a 28 °C).</li>
+              <li><strong>Noches y madrugadas:</strong> refresca notablemente, bajando a entre 8 °C y 13 °C en otoño e invierno.</li>
+              <li><strong>Lluvias:</strong> se concentran principalmente entre junio y septiembre, por lo general durante la tarde.</li>
+            </ul>
+          </div>
+
+          <div id="panel-llevar" class="pestana-panel" role="tabpanel" aria-labelledby="tab-llevar">
+            <h3>Qué llevar en tu mochila</h3>
+            <ul>
+              <li><strong>Calzado cómodo y con buen agarre:</strong> las calles son empedradas, empinadas y llenas de escalones.</li>
+              <li><strong>Ropa por capas:</strong> camiseta ligera para el sol del mediodía y chamarra o suéter para las tardes y callejoneadas nocturnas.</li>
+              <li><strong>Protección solar:</strong> gorra, gafas de sol y bloqueador, ya que la radiación en el altiplano es intensa.</li>
+              <li><strong>Impermeable ligero:</strong> imprescindible si viajas entre junio y septiembre.</li>
+            </ul>
+          </div>
+
+          <div id="panel-consejos" class="pestana-panel" role="tabpanel" aria-labelledby="tab-consejos">
+            <h3>Recomendaciones para disfrutar más</h3>
+            <ul>
+              <li><strong>Explora a pie el centro:</strong> los callejones peatonales son la mejor forma de conocer plazas escondidas sin preocuparte por el tránsito.</li>
+              <li><strong>Sube al mirador al atardecer:</strong> puedes caminar por los callejones o usar el funicular detrás del Teatro Juárez para ver encenderse la ciudad.</li>
+              <li><strong>Escucha una estudiantina:</strong> las tradicionales callejoneadas nocturnas mezclan música, humor e historias locales por los callejones.</li>
+              <li><strong>Prueba la cocina del Bajío:</strong> no te vayas sin probar las enchiladas mineras y las nieves artesanales en los portales.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. DATOS CURIOSOS -->
+    <section id="datos-curiosos" class="seccion">
+      <div class="contenedor">
+        <div class="encabezado-seccion animar">
+          <span class="etiqueta">Datos curiosos</span>
+          <h2 class="titulo-seccion">Secretos de una ciudad singular</h2>
+        </div>
+
+        <div class="curiosos-grid">
+          <article class="dato-curioso animar">
+            <span class="dato-curioso__numero">01</span>
+            <h3>Lugar montuoso de ranas</h3>
+            <p>
+              Su nombre proviene del purépecha <em>Quanaxhuato</em>, interpretado como “lugar montuoso de ranas”, porque la silueta de los cerros evocaba a estos anfibios.
+            </p>
+          </article>
+
+          <article class="dato-curioso animar">
+            <span class="dato-curioso__numero">02</span>
+            <h3>Tránsito bajo tierra</h3>
+            <p>
+              Para evitar inundaciones del antiguo río Guanajuato, su cauce fue entubado y convertido en una red vial subterránea que cruza debajo del centro.
+            </p>
+          </article>
+
+          <article class="dato-curioso animar">
+            <span class="dato-curioso__numero">03</span>
+            <h3>Escenario desde 1953</h3>
+            <p>
+              Los universitarios llevaron el teatro de Cervantes a la Plazuela de San Roque en 1953; décadas después, ese impulso dio vida al Festival Internacional Cervantino.
+            </p>
+          </article>
+
+          <article class="dato-curioso animar">
+            <span class="dato-curioso__numero">04</span>
+            <h3>Más de tres mil callejones</h3>
+            <p>
+              Al crecer siguiendo las pendientes de la cañada, la ciudad tejió miles de callejones angostos donde la arquitectura se adapta a cada desnivel del terreno.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. MAPA -->
+    <section id="mapa" class="seccion seccion--contraste">
+      <div class="contenedor">
+        <div class="encabezado-seccion animar">
+          <span class="etiqueta">Ubicación</span>
+          <h2 class="titulo-seccion">Explora el centro histórico</h2>
+        </div>
+
+        <div class="mapa-contenedor animar">
+          <iframe
+            class="mapa-iframe"
+            title="Mapa del centro histórico de Guanajuato, México"
+            loading="lazy"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=-101.2670%2C21.0080%2C-101.2430%2C21.0240&amp;layer=mapnik&amp;marker=21.01552%2C-101.25273"
+          ></iframe>
+        </div>
+        <a
+          class="mapa-enlace"
+          href="https://www.openstreetmap.org/?mlat=21.01552&amp;mlon=-101.25273#map=16/21.01552/-101.25273"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Ver mapa ampliado en OpenStreetMap →
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9. PIE DE PÁGINA CON CRÉDITOS -->
+  <footer class="pie-pagina">
+    <div class="contenedor">
+      <h2>Créditos fotográficos</h2>
+      <p>
+        Todas las fotografías provienen de Wikimedia Commons bajo licencias libres Creative Commons:
+      </p>
+      <ul class="creditos-lista">
+        <li>Vista desde el mirador del Pípila — Sofia.vs08 (CC BY-SA 4.0)</li>
+        <li>Teatro Juárez, Guanajuato — Andreshbz (CC BY-SA 4.0)</li>
+        <li>Callejón del Beso — Comisión Mexicana de Filmaciones (CC BY-SA 2.0)</li>
+        <li>Alhóndiga de Granaditas — Ruiz (CC BY-SA 2.0)</li>
+        <li>Universidad de Guanajuato — Juan Carlos Fonseca Mata (CC BY-SA 4.0)</li>
+        <li>Túnel de Guanajuato — olio girl (CC BY-SA 2.0)</li>
+        <li>Templo de San Cayetano (La Valenciana) — Eneas De Troya (CC BY 2.0)</li>
+        <li>Panorámica de Guanajuato — Ruiz (CC BY-SA 2.0)</li>
+        <li>Basílica Colegiata de Guanajuato — Pachanka (CC BY-SA 3.0)</li>
+        <li>Monumento a El Pípila — Ralibreros112 (CC BY-SA 4.0)</li>
+        <li>Mina La Valenciana — Ruiz (CC BY-SA 2.0)</li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- VENTANA LIGHTBOX PARA LA GALERÍA -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Imagen ampliada">
+    <button type="button" id="lightbox-cerrar" class="lightbox__cerrar" aria-label="Cerrar imagen">&times;</button>
+    <div class="lightbox__marco">
+      <img id="lightbox-imagen" class="lightbox__imagen" src="" alt="">
+      <p id="lightbox-texto" class="lightbox__texto"></p>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================
+       1. RESALTAR ENLACE DEL MENÚ AL HACER SCROLL
+       ===================================================== */
+    function iniciarMenuActivo() {
+      const enlaces = document.querySelectorAll('.menu__enlace');
+      const secciones = document.querySelectorAll('main section[id]');
+
+      const observador = new IntersectionObserver((entradas) => {
+        entradas.forEach((entrada) => {
+          if (!entrada.isIntersecting) return;
+          const idActual = entrada.target.getAttribute('id');
+
+          enlaces.forEach((enlace) => {
+            const coincide = enlace.getAttribute('href') === `#${idActual}`;
+            enlace.classList.toggle('activo', coincide);
+          });
+        });
+      }, { rootMargin: '-35% 0px -55% 0px' });
+
+      secciones.forEach((seccion) => observador.observe(seccion));
+    }
+
+    /* =====================================================
+       2. ANIMACIÓN DE APARICIÓN AL DESPLAZARSE
+       ===================================================== */
+    function iniciarAnimacionScroll() {
+      const elementos = document.querySelectorAll('.animar');
+
+      const observador = new IntersectionObserver((entradas, obs) => {
+        entradas.forEach((entrada) => {
+          if (!entrada.isIntersecting) return;
+          entrada.target.classList.add('visible');
+          obs.unobserve(entrada.target);
+        });
+      }, { threshold: 0.15 });
+
+      elementos.forEach((elemento) => observador.observe(elemento));
+    }
+
+    /* =====================================================
+       3. GALERÍA CON LIGHTBOX
+       ===================================================== */
+    function iniciarGaleriaLightbox() {
+      const botonesGaleria = document.querySelectorAll('.galeria-item');
+      const lightbox = document.getElementById('lightbox');
+      const imagenGrande = document.getElementById('lightbox-imagen');
+      const textoGrande = document.getElementById('lightbox-texto');
+      const botonCerrar = document.getElementById('lightbox-cerrar');
+
+      function abrirLightbox(boton) {
+        const ruta = boton.dataset.imagen;
+        const descripcion = boton.dataset.titulo;
+        const altOriginal = boton.querySelector('img').alt;
+
+        imagenGrande.src = ruta;
+        imagenGrande.alt = altOriginal;
+        textoGrande.textContent = descripcion;
+        lightbox.classList.add('abierto');
+      }
+
+      function cerrarLightbox() {
+        lightbox.classList.remove('abierto');
+        imagenGrande.src = '';
+      }
+
+      botonesGaleria.forEach((boton) => {
+        boton.addEventListener('click', () => abrirLightbox(boton));
+      });
+
+      botonCerrar.addEventListener('click', cerrarLightbox);
+
+      lightbox.addEventListener('click', (evento) => {
+        if (evento.target === lightbox) cerrarLightbox();
+      });
+
+      document.addEventListener('keydown', (evento) => {
+        if (evento.key === 'Escape' && lightbox.classList.contains('abierto')) {
+          cerrarLightbox();
+        }
+      });
+    }
+
+    /* =====================================================
+       4. PESTAÑAS DE DATOS PRÁCTICOS
+       ===================================================== */
+    function iniciarPestanas() {
+      const botones = document.querySelectorAll('.pestana-boton');
+      const paneles = document.querySelectorAll('.pestana-panel');
+
+      function activarPestana(botonSeleccionado) {
+        const idPanel = botonSeleccionado.getAttribute('aria-controls');
+
+        botones.forEach((boton) => {
+          boton.setAttribute('aria-selected', boton === botonSeleccionado ? 'true' : 'false');
+        });
+
+        paneles.forEach((panel) => {
+          panel.classList.toggle('activo', panel.id === idPanel);
+        });
+      }
+
+      botones.forEach((boton) => {
+        boton.addEventListener('click', () => activarPestana(boton));
+      });
+    }
+
+    /* Inicialización general al cargar el documento */
+    document.addEventListener('DOMContentLoaded', () => {
+      iniciarMenuActivo();
+      iniciarAnimacionScroll();
+      iniciarGaleriaLightbox();
+      iniciarPestanas();
+    });
+  </script>
+</body>
+</html>
